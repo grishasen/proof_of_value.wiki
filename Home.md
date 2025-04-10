@@ -446,7 +446,7 @@ functionality of the dashboard.
 The `[chat_with_data]` section used to configure integration with a chatbot for questions on the data and visualizations 
 beyond ad-hoc reports and queries configured for dashboard.
 
-Use `OPENAI_API_KEY` and `OPENAI_API_BASE` environment variables to set integartion with ChatGPT.
+Use `OPENAI_API_KEY` environment variable to set integration with ChatGPT, run `export OPENAI_API_KEY="<<your_open_api_key>>"` before starting the application or paste key directly in the UI form.
 
 #### Properties in section
 
