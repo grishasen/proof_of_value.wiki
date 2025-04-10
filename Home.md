@@ -363,7 +363,7 @@ providing insights that align with business objectives.
 
 ---
 
-### Reports
+### Reports' configuration parameters
 
 The `[reports]` section in the configuration file allows for the definition of various analytical reports. Each report
 is configured to display specific metrics and visualizations based on the application's requirements. These
