@@ -118,4 +118,4 @@ CLV is treated as a **strategic KPI** and not a direct optimization target. The 
 - **Open-source Python library (MIT License)**
 - **No official vendor support**
 - **Free to use and modify**
-- Source code: [[GitHub - grishasen/proof_of_value](https://github.com/grishasen/proof_of_value)](https://github.com/grishasen/proof_of_value)
+- Source code: [GitHub - grishasen/proof_of_value](https://github.com/grishasen/proof_of_value)
