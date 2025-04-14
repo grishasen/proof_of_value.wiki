@@ -11,13 +11,13 @@ Engagement metrics measure user interaction with actions, products or services:
 
 *   **Click-Through Rate (CTR)**: Measures the ratio of users who click on content to the total number of users who view it.
     
-    *   Formula: CTR = Positives / (Positives + Negatives)
+    *   Formula: `CTR = Positives / (Positives + Negatives)`
         
-    *   Where "Positives" typically are interactions with outcome "Clicked" and "Negatives" usually are interactions with outcomes "Impression" or "Pending". Those types are configurable and may be different from customer to customer.
+    *   Where "_Positives_" typically are interactions with outcome "Clicked" and "_Negatives_" usually are interactions with outcomes "Impression" or "Pending". Those types are configurable and may be different from customer to customer.
         
-*   **Lift**: Measures the increase in a desired outcome in the target group compared to a control group.
+*   **Lift**: Measures the increase in a desired outcome in the NBA group compared to a random model control group.
     
-    *   Formula: Calculated by comparing CTR between different model control groups
+    *   Formula: `% CTR difference` between different control groups
         
 
 ### 1.2 Conversion Metrics
@@ -26,13 +26,13 @@ Conversion metrics measure the effectiveness of converting user interactions int
 
 *   **Conversion Rate**: The percentage of users who take a desired action, such as making a purchase or signing up for a service.
     
-    *   Formula: ConversionRate = Positives / (Positives + Negatives)
+    *   Formula: `ConversionRate = Positives / (Positives + Negatives)`
         
-    *   Where "Positives" are interactions with outcome "Conversion" and "Negatives" are interactions with outcome "NoConversion" or "Impression". Those types are configurable and may be different from customer to customer.
+    *   Where "_Positives_" are interactions with outcome "Conversion" and "_Negatives_" are interactions with outcome "NoConversion" (in case of external atribution model) or "Impression" (usually when Pega's conversion modeling framework applied). Those types are configurable and may be different from customer to customer.
         
 *   **Revenue**: Aggregated revenue data from conversion events.
     
-    *   Formula: Sum of revenue values from conversion events
+    *   Formula: Sum of `.Revenue` values from conversion events
         
 
 ### 1.3 Machine Learning and Recommender System Scores
@@ -53,7 +53,7 @@ These metrics evaluate the performance of machine learning models:
         
 *   **Personalization**: Measures how tailored recommendations are to individual users.
     
-    *   Formula: Based on cosine similarity between user recommendation sets
+    *   Formula: Based on cosine similarity between user recommendation sets. [See details.](https://github.com/statisticianinstilettos/recmetrics?tab=readme-ov-file#personalization)
         
     *   A high score indicates good personalization (users receive different recommendations)
         
@@ -61,7 +61,7 @@ These metrics evaluate the performance of machine learning models:
         
 *   **Novelty**: Measures how new or unexpected the recommended items are to users.
     
-    *   Formula: Based on information theory principles
+    *   Formula: Based on information theory principles. [See details.](https://github.com/statisticianinstilettos/recmetrics?tab=readme-ov-file#novelty)
         
     *   Calculated as the self-information of recommended items divided by the product of user count and recommendation list length
         
@@ -90,7 +90,7 @@ These metrics provide statistical descriptions of the dataset:
     
 *   **Skew**: Bowley's Skewness (Quartile Coefficient of Skewness) 
     
-    *   Formula: Skew = (Q3 + Q1 - 2\*Q2) / (Q3 - Q1)
+    *   Formula: `Skew = (Q3 + Q1 - 2*Q2) / (Q3 - Q1)`
         
     *   Where Q1, Q2, Q3 are the 25th, 50th, and 75th percentiles respectively
         
