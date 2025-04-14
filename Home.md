@@ -49,15 +49,6 @@ The **CDH Value Dashboard** is a flexible, open-source application developed to 
 
 ---
 
-### Tech Stack
-
-- **Streamlit** – UI rendering and user interaction
-- **Polars** – Fast DataFrame operations
-- **Plotly** – Interactive visualizations
-- **DuckDB** – Persistent cache
-
----
-
 ## 🏗️ Requirements
 
 | Category | Requirements |
