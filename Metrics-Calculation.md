@@ -7,7 +7,7 @@ The CDH Value Dashboard Application supports several categories of metrics, each
 
 ### 1.1 Engagement Metrics
 
-Engagement metrics measure user interaction with products or services:
+Engagement metrics measure user interaction with actions, products or services:
 
 *   **Click-Through Rate (CTR)**: Measures the ratio of users who click on content to the total number of users who view it.
     
