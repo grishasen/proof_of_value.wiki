@@ -130,7 +130,7 @@ These metrics analyze customer value over time:
     
 *   **Tenure**: Duration between a customer's first purchase and the end of the study period
     
-*   **Lifetime Value**: Predicted future value of a customer based on historical behavior
+*   **Lifetime Value Segment**: Calculated customer lifetime segment name
     
 
 2\. Score Calculation Methods
