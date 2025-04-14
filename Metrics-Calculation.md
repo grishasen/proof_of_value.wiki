@@ -11,7 +11,7 @@ Engagement metrics measure user interaction with actions, products or services:
 
 *   **Click-Through Rate (CTR)**: Measures the ratio of users who click on content to the total number of users who view it.
     
-    *   Formula: `CTR = Positives / (Positives + Negatives)`
+    *   Formula:  $`CTR = \frac{Positives}{(Positives + Negatives)}`$
         
     *   Where "_Positives_" typically are interactions with outcome "Clicked" and "_Negatives_" usually are interactions with outcomes "Impression" or "Pending". Those types are configurable and may be different from customer to customer.
         
@@ -26,13 +26,13 @@ Conversion metrics measure the effectiveness of converting user interactions int
 
 *   **Conversion Rate**: The percentage of users who take a desired action, such as making a purchase or signing up for a service.
     
-    *   Formula: `ConversionRate = Positives / (Positives + Negatives)`
+    *   Formula: $`ConversionRate = \frac{Positives}{(Positives + Negatives)}`$
         
     *   Where "_Positives_" are interactions with outcome "Conversion" and "_Negatives_" are interactions with outcome "NoConversion" (in case of external atribution model) or "Impression" (usually when Pega's conversion modeling framework applied). Those types are configurable and may be different from customer to customer.
         
 *   **Revenue**: Aggregated revenue data from conversion events.
     
-    *   Formula: Sum of `.Revenue` values from conversion events
+    *   Formula: $`\sum (Revenue)`$ from conversion events
         
 
 ### 1.3 Machine Learning and Recommender System Scores
@@ -90,7 +90,7 @@ These metrics provide statistical descriptions of the dataset:
     
 *   **Skew**: Bowley's Skewness (Quartile Coefficient of Skewness) 
     
-    *   Formula: `Skew = (Q3 + Q1 - 2*Q2) / (Q3 - Q1)`
+    *   Formula: $`Skew = \frac{(Q_3 + Q_1 - 2Q_2)}{(Q_3 - Q_1)}`$
         
     *   Where Q1, Q2, Q3 are the 25th, 50th, and 75th percentiles respectively
         
@@ -113,7 +113,7 @@ These metrics are used for A/B testing analysis:
     
 *   **odds\_ratio\_stat**: Sample estimate of contingency table 
     
-    *   Formula: (table\[0,0\] \* table\[1,1\]) / (table\[0,1\] \* table\[1,0\])
+    *   Formula: $`\frac{(table[0,0] * table[1,1])}{(table[0,1] * table[1,0])}`$
         
 *   **odds\_ratio\_ci\_low/high**: Confidence interval of the odds ratio (95% confidence level)
     
