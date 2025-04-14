@@ -72,7 +72,7 @@ The **CDH Value Dashboard** is a flexible, open-source application developed to 
 
 ## 📈 Analytical Capabilities
 
-### Types of Metrics Supported
+**Types of Metrics Supported**
 
 - **Engagement:** CTR, Lift
 - **Conversion:** Conversion Rate, Revenue
@@ -81,7 +81,7 @@ The **CDH Value Dashboard** is a flexible, open-source application developed to 
 - **Model Scores:** AUC, Precision, Novelty, Personalization
 - **Exploratory:** RFM, Distribution Skews, Percentiles
 
-### Visualization Types
+**Visualization Types**
 
 - Bar Polar Plot  
 - Gauge  
