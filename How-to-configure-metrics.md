@@ -15,18 +15,18 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 ```toml
   group_by = ['Day', 'Channel', 'CustomerType']
 ```
-- **Usage** Modify this list to change how data is segmented in report.
+- **Usage**: Modify this list to change how data is segmented in report.
 
 ### 2. `filter`
 
 - **Purpose**: Applies a global filter to the dataset, allowing you to include or exclude specific data point.
 - **Example**:
- 
+
 ```toml
   filter = """pl.col("ModelControlGroup").is_in(["Test", "Control"])"""
 ```
 
-- **Usage** Use this to focus on particular subsets of data relevant to your analysis.
+- **Usage**: Use this to focus on particular subsets of data relevant to your analysis.
 
 ### 3. `positive_model_response` and `negative_model_response`
 
@@ -38,7 +38,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
   negative_model_response = ["Impression", "Pending"]
 ```
 
-- **Usage** Adjust these lists to align with the specific response indicators in your dataset.
+- **Usage**: Adjust these lists to align with the specific response indicators in your dataset.
 
 ### 4. `columns` (Specific to `[metrics.descriptive]`)
 
@@ -49,7 +49,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
   columns = ['Outcome', 'Propensity', 'FinalPropensity', 'Priority']
 ```
 
-- **Usage** Modify this list to include additional columns for descriptive statistics.
+- **Usage**: Modify this list to include additional columns for descriptive statistics.
 
 ### 5. `use_t_digest` (Specific to `[metrics.model_ml_scores]`)
 
@@ -60,7 +60,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
   use_t_digest = "true"
 ```
 
-- **Usage** Set to `"true"` to enable t-digest calculations, which can be beneficial for large datasets.
+- **Usage**: Set to `"true"` to enable t-digest calculations, which can be beneficial for large datasets.
 
 ### 6. CLV-Specific Parameters
 
@@ -77,7 +77,7 @@ Within `[metrics.clv]`:
   lifespan = 3
 ```
 
-- **Usage** Adjust these parameters to match the structure and semantics of your customer transaction data.
+- **Usage**: Adjust these parameters to match the structure and semantics of your customer transaction data.
 
 ---
 
