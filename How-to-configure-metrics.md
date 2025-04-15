@@ -52,7 +52,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 - **Usage**: Modify this list to include additional columns for descriptive statistics.
 
-### 5. `use_t_digest` (Specific to `[metrics.model_ml_scores]`)
+### 5. `use_t_digest` (Specific to `[metrics.model_ml_scores]` and `[metrics.descriptive]`)
 
 - **Purpose**: Determines whether to use t-digest for calculating ROC AUC and average precision score.
 - **Example**:
@@ -63,7 +63,19 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 - **Usage**: Set to `"true"` to enable t-digest calculations, which can be beneficial for large datasets.
 
-### 6. CLV-Specific Parameters
+### 6. `experiment_name` and `experiment_group` (Specific to `[metrics.experiment]`)
+
+- **Purpose**: IH property where where name of the experiment and correspondent control group name are stored.
+- **Example**:
+
+```toml
+  experiment_name = "ExperimentName"
+  experiment_group = "ExperimentGroup"
+```
+
+- **Usage**: Set to IH properties used in your case.
+
+### 7. CLV-Specific Parameters
 
 Within `[metrics.clv]`:
 
