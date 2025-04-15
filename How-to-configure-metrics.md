@@ -10,7 +10,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 ### 1. `group_by`
 
-- **Purpose**: Specifies the dimensions by which data should be grouped before metric calculation.
+- **Purpose**: Specifies the dimensions by which data should be grouped before metric calculation.
 - **Example**:
 ```toml
   group_by = ['Day', 'Channel', 'CustomerType']
