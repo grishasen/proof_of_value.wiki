@@ -12,6 +12,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 - **Purpose**: Specifies the dimensions by which data should be grouped before metric calculation.
 - **Example**:
+
 ```toml
   group_by = ['Day', 'Channel', 'CustomerType']
 ```
@@ -25,7 +26,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 ```toml
   filter = """pl.col("ModelControlGroup").is_in(["Test", "Control"])"""
 ```
-
+
 - **Usage**: Use this to focus on particular subsets of data relevant to your analysis.
 
 ### 3. `positive_model_response` and `negative_model_response`
@@ -76,7 +77,7 @@ Within `[metrics.clv]`:
   purchase_date_col = 'PurchasedDateTime'
   lifespan = 3
 ```
-
+
 - **Usage**: Adjust these parameters to match the structure and semantics of your customer transaction data.
 
 ---
