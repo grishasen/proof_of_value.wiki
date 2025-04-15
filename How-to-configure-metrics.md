@@ -2,10 +2,10 @@
 
 The `config_demo.toml` file allows users to customize various aspects of metric calculations without modifying the core scoring logic. This ensures consistency and reliability in the computed scores.
 
-## ⚠️ Important Note
+## Important Note ⚠️
 **Do not modify the `scores` entries** within the metrics configurations. These entries define the specific metrics the application calculates and are integral to its functionality. Altering them may lead to incorrect computations or application errors.
 
-## 🔧 Configurable Parameters
+## Configurable Parameters
 For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), you can adjust the following parameter:
 
 ### 1. `group_by`
