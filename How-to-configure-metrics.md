@@ -98,4 +98,3 @@ Within `[metrics.clv]`:
 
 - **Backup Before Changes** Always create a backup of the original `config.toml` file before making modification.
 - **Consult Documentation** Refer to the application's documentation or seek advice if unsure about any configuration change.
- 
