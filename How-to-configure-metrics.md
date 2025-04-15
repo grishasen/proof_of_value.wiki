@@ -62,7 +62,9 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 - **Usage** Set to `"true"` to enable t-digest calculations, which can be beneficial for large datasets.
 
-### 6. CLV-Specific Parameters (Within `[metrics.clv]`)
+### 6. CLV-Specific Parameters
+
+Within `[metrics.clv]`:
 
 - **Purpose** Defines parameters specific to Customer Lifetime Value calculation.
 - **Example**:
