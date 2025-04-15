@@ -1,4 +1,4 @@
-# Configuring Metrics and Scores
+# Metrics and Scores Configuration
 
 The `config_demo.toml` file allows users to customize various aspects of metric calculations without modifying the core scoring logic. This ensures consistency and reliability in the computed scores.
 
