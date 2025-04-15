@@ -10,8 +10,8 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 ### 1. `group_by`
 
-- **Purpose** Specifies the dimensions by which data should be grouped before metric calculation.
-- **Example**:
+- **Purpose**: Specifies the dimensions by which data should be grouped before metric calculation.
+- **Example**:
 ```toml
   group_by = ['Day', 'Channel', 'CustomerType']
 ```
@@ -19,7 +19,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 ### 2. `filter`
 
-- **Purpose** Applies a global filter to the dataset, allowing you to include or exclude specific data point.
+- **Purpose**: Applies a global filter to the dataset, allowing you to include or exclude specific data point.
 - **Example**:
  
 ```toml
@@ -30,7 +30,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 ### 3. `positive_model_response` and `negative_model_response`
 
-- **Purpose** Defines which values in the dataset are considered positive or negative responses for model evaluation.
+- **Purpose**: Defines which values in the dataset are considered positive or negative responses for model evaluation.
 - **Example**:
 
 ```toml
@@ -42,7 +42,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 ### 4. `columns` (Specific to `[metrics.descriptive]`)
 
-- **Purpose** Lists the data columns to be included in descriptive statistical analysis.
+- **Purpose**: Lists the data columns to be included in descriptive statistical analysis.
 - **Example**:
 
 ```toml
@@ -53,7 +53,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 ### 5. `use_t_digest` (Specific to `[metrics.model_ml_scores]`)
 
-- **Purpose** Determines whether to use t-digest for calculating ROC AUC and average precision score.
+- **Purpose**: Determines whether to use t-digest for calculating ROC AUC and average precision score.
 - **Example**:
 
 ```toml
@@ -66,7 +66,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 Within `[metrics.clv]`:
 
-- **Purpose** Defines parameters specific to Customer Lifetime Value calculation.
+- **Purpose**: Defines parameters specific to Customer Lifetime Value calculation.
 - **Example**:
 
 ```toml
