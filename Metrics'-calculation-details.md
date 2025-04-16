@@ -101,16 +101,16 @@ Tenure measures how long a customer has been active — from their first recorde
     
 *   Suitable for subscription-based services where ongoing payments are expected.
 
-#### 📦 Parameters' Role (as properties in Product Holdings dataset)
+#### 📦 Parameters' Role (defined in metrics configuration)
 
 Parameter | Description | Use
 -- | -- | --
-ONE_TIME_COST | Revenue from one-time purchases | Used for monetary_value calculation
-RECURRING_PERIOD | Number of periods billed (e.g. months) | Multiplied by RECURRING_COST in contractual model
-RECURRING_COST | Cost per billing period | Used in contractual CLV to estimate ongoing value
-CLV_MODEL | 'contractual' or 'non-contractual' | Determines whether recurring costs are considered
-PURCHASED_DATE | When purchase occurred | Used for recency and tenure metrics
-CUSTOMER_ID | Unique customer identifier | Used to group transactions for aggregation
+OneTimeCost | Revenue from one-time purchases | Used for monetary_value calculation
+RecurringPeriod | Number of periods billed (e.g. months) | Multiplied by RECURRING_COST in contractual model
+RecurringCost | Cost per billing period | Used in contractual CLV to estimate ongoing value
+[metrics.clv.model] | 'contractual' or 'non-contractual' | Determines whether recurring costs are considered
+PurchasedDate | When purchase occurred | Used for recency and tenure metrics
+SubjectID | Unique customer identifier | Used to group transactions for aggregation
 
 
 ### 1.4 Machine Learning and Recommender System Scores
