@@ -131,6 +131,72 @@ These metrics analyze customer value over time:
 *   **Tenure**: Duration between a customer's first purchase and the end of the study period
     
 *   **Lifetime Value Segment**: Calculated customer lifetime segment name
+
+#### 🔄 Overview of the Process
+
+This system processes customer transaction data to calculate Customer Lifetime Value (CLV) metrics. The way the metrics are calculated depends on whether the business model is **contractual** (like a subscription service) or **non-contractual** (like a typical online store where customers come and go without formal agreements).
+
+The key inputs used to calculate these metrics include:
+
+*   One-time revenue from purchases
+    
+*   Recurring billing amounts
+    
+*   The number of recurring billing periods
+    
+*   The date of each transaction
+    
+
+#### Metric Breakdown
+
+##### 1. **Frequency**
+
+This measures how often a customer makes a purchase or engages in a transaction. It’s counted by looking at the number of purchases or distinct purchase IDs associated with each customer. The idea is to get a sense of how active each customer has been.
+
+##### 2. **Monetary Value**
+
+This represents the total revenue brought in by a customer.
+
+*   In a **non-contractual** model, it's simply the sum of one-time purchase amounts. Each purchase adds to the total value for that customer.
+    
+*   In a **contractual** model, it includes both one-time purchase amounts and recurring charges. The recurring revenue is calculated by multiplying the recurring cost per period by the number of periods the customer has been charged. This gives a more complete picture of a customer’s value over time.
+    
+
+##### 3. **Recency**
+
+Recency tells us how recently the customer made their last purchase. Although this function doesn’t compute the number of days directly, it does keep track of the latest purchase date for each customer. You can use that date later to compare with the current date and determine how “recent” the customer is.
+
+##### 4. **Tenure**
+
+Tenure measures how long a customer has been active — from their first recorded purchase to their last. The function identifies both the earliest and most recent purchase dates for each customer. This gives you the total duration of that customer’s purchasing activity.
+
+#### Contractual vs. Non-Contractual Models
+
+**Non-Contractual:**
+
+*   Only one-time purchases are considered.
+    
+*   Useful for retail, e-commerce, or other “come and go” models.
+    
+
+**Contractual:**
+
+*   Includes both one-time and recurring revenue.
+    
+*   Suitable for subscription-based services where ongoing payments are expected.
+
+#### 📦 Parameters' Role (as properties in Product Holdings dataset)
+
+Parameter | Description | Use
+-- | -- | --
+ONE_TIME_COST | Revenue from one-time purchases | Used for monetary_value calculation
+RECURRING_PERIOD | Number of periods billed (e.g. months) | Multiplied by RECURRING_COST in contractual model
+RECURRING_COST | Cost per billing period | Used in contractual CLV to estimate ongoing value
+CLV_MODEL | 'contractual' or 'non-contractual' | Determines whether recurring costs are considered
+PURCHASED_DATE | When purchase occurred | Used for recency and tenure metrics
+CUSTOMER_ID | Unique customer identifier | Used to group transactions for aggregation
+
+
     
 
 2\. Score Calculation Methods
