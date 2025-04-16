@@ -13,7 +13,7 @@ Engagement metrics measure user interaction with actions, products or services:
     
     *   Formula:  $`CTR = \frac{Positives}{(Positives + Negatives)}`$
         
-    *   Where "_Positives_" typically are interactions with outcome "Clicked" and "_Negatives_" usually are interactions with outcomes "Impression" or "Pending". Those types are configurable and may be different from customer to customer.
+    *   Where "_Positives_" typically are interactions with outcome "Clicked" and "_Negatives_" usually are interactions with outcomes "Impression" or "Pending" (without positive response). Those types are configurable and may be different from customer to customer.
         
 *   **Lift**: Measures the increase in a desired outcome in the NBA group compared to a random model control group.
     
@@ -28,7 +28,7 @@ Conversion metrics measure the effectiveness of converting user interactions int
     
     *   Formula: $`ConversionRate = \frac{Positives}{(Positives + Negatives)}`$
         
-    *   Where "_Positives_" are interactions with outcome "Conversion" and "_Negatives_" are interactions with outcome "NoConversion" (in case of external atribution model) or "Impression" (usually when Pega's conversion modeling framework applied). Those types are configurable and may be different from customer to customer.
+    *   Where "_Positives_" are interactions with outcome "Conversion" and "_Negatives_" are interactions with outcome "NoConversion" (in case of external atribution model) or "Impression" without positive response (usually when Pega's conversion modeling framework applied). Those types are configurable and may be different from customer to customer.
         
 *   **Revenue**: Aggregated revenue data from conversion events.
     
