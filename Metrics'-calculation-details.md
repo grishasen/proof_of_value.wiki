@@ -260,7 +260,9 @@ The data aggregation process follows these steps:
         
 4.  **Metric Calculation**:
     
-    *   Final metrics are calculated from the aggregated data
+    *   Final metrics are calculated from the aggregated data when report is displayed.
+    
+    *   Data grouped once again (e.g from Day level to Month level). Exact values for CTR, Conversion Rates, Revenue, ROC AUC, Variance, percentiles, etc. are finally calculated. 
         
     *   Results are formatted for display in the dashboard
         
