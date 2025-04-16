@@ -106,7 +106,7 @@ Tenure measures how long a customer has been active — from their first recorde
 Parameter | Description | Use
 -- | -- | --
 OneTimeCost | Revenue from one-time purchases | Used for monetary_value calculation
-RecurringPeriod | Number of periods billed (e.g. months) | Multiplied by RECURRING_COST in contractual model
+RecurringPeriod | Number of periods billed (e.g. months) | Multiplied by RecurringCost in contractual model
 RecurringCost | Cost per billing period | Used in contractual CLV to estimate ongoing value
 [metrics.clv.model] | 'contractual' or 'non-contractual' | Determines whether recurring costs are considered
 PurchasedDate | When purchase occurred | Used for recency and tenure metrics
