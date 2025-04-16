@@ -10,7 +10,7 @@ The **CDH Value Dashboard** is a flexible, open-source application developed to 
 |------------|-------------|
 | **Engagement Lift** | Tracks impact of actions on user engagement (e.g. CTR, lift vs control). |
 | **Conversion Lift** | Measures conversion rate changes from CDH actions using test vs control. |
-| **CLV Improvement Analysis** | Evaluates changes in RFM parameters (recency, frequency, monetary). |
+| **CLV Improvement Analysis** | Evaluates changes in RFM parameters (recency, frequency, monetary value). |
 | **Business Experiment Analytics** | Supports A/B testing insights via z-score, chi-square, confidence intervals. |
 | **Operational Efficiency Monitoring** | Reports on model performance (AUC, Precision), data properties, campaign health. |
 
