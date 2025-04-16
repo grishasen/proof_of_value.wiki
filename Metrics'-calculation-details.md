@@ -34,91 +34,7 @@ Conversion metrics measure the effectiveness of converting user interactions int
     
     *   Formula: $`\sum (Revenue)`$ from conversion events
         
-
-### 1.3 Machine Learning and Recommender System Scores
-
-These metrics evaluate the performance of machine learning models:
-
-*   **Area Under the ROC Curve (AUC)**: Measures the model's ability to distinguish between positive and negative classes.
-    
-    *   Formula: Calculated using either: 
-        
-        *   T-digest approach: Uses percentiles to compute TPR/FPR and derive ROC AUC
-            
-        *   Weighted average approach: Calculates ROC AUC for smallest groups and aggregates as weighted average
-            
-*   **Average Precision Score**: Summarizes the precision-recall curve into a single metric.
-    
-    *   Formula: Calculated using similar approaches as ROC AUC
-        
-*   **Personalization**: Measures how tailored recommendations are to individual users.
-    
-    *   Formula: Based on cosine similarity between user recommendation sets. [See details.](https://github.com/statisticianinstilettos/recmetrics?tab=readme-ov-file#personalization)
-        
-    *   A high score indicates good personalization (users receive different recommendations)
-        
-    *   A low score indicates poor personalization (users receive similar recommendations)
-        
-*   **Novelty**: Measures how new or unexpected the recommended items are to users.
-    
-    *   Formula: Based on information theory principles. [See details.](https://github.com/statisticianinstilettos/recmetrics?tab=readme-ov-file#novelty)
-        
-    *   Calculated as the self-information of recommended items divided by the product of user count and recommendation list length
-        
-
-### 1.4 Descriptive Metrics
-
-These metrics provide statistical descriptions of the dataset:
-
-*   **Count**: Number of non-null elements in a column
-    
-*   **Sum**: Sum of values in a column
-    
-*   **Mean**: Average value in a column
-    
-*   **Median**: 50th percentile value using t-digest algorithm
-    
-*   **p75**: 75th percentile using t-digest algorithm
-    
-*   **p90**: 90th percentile using t-digest algorithm
-    
-*   **p95**: 95th percentile using t-digest algorithm
-    
-*   **Std**: Standard deviation (Delta Degrees of Freedom = 1)
-    
-*   **Var**: Variance (Delta Degrees of Freedom = 1)
-    
-*   **Skew**: Bowley's Skewness (Quartile Coefficient of Skewness) 
-    
-    *   Formula: $`Skew = \frac{(Q_3 + Q_1 - 2Q_2)}{(Q_3 - Q_1)}`$
-        
-    *   Where Q1, Q2, Q3 are the 25th, 50th, and 75th percentiles respectively
-        
-
-### 1.5 Experiment Metrics
-
-These metrics are used for A/B testing analysis:
-
-*   **z\_score**: Z-test (normal approximation) statistics
-    
-*   **z\_p\_val**: Z-test p-value
-    
-*   **g\_stat**: G-test statistics
-    
-*   **g\_p\_val**: G-test p-value
-    
-*   **chi2\_stat**: Chi-square test of homogeneity statistics
-    
-*   **chi2\_p\_val**: Chi-square test p-value
-    
-*   **odds\_ratio\_stat**: Sample estimate of contingency table 
-    
-    *   Formula: $`\frac{(table[0,0] * table[1,1])}{(table[0,1] * table[1,0])}`$
-        
-*   **odds\_ratio\_ci\_low/high**: Confidence interval of the odds ratio (95% confidence level)
-    
-
-### 1.6 Customer Lifetime Value (CLV) Metrics
+### 1.3 Customer Lifetime Value (CLV) Metrics
 
 These metrics analyze customer value over time:
 
@@ -164,7 +80,7 @@ This represents the total revenue brought in by a customer.
 
 ##### 3. **Recency**
 
-Recency tells us how recently the customer made their last purchase. Although this function doesn’t compute the number of days directly, it does keep track of the latest purchase date for each customer. You can use that date later to compare with the current date and determine how “recent” the customer is.
+Recency tells us how recently the customer made their last purchase. Although this function doesn’t compute the number of days directly, it does keep track of the latest purchase date for each customer. 
 
 ##### 4. **Tenure**
 
@@ -197,8 +113,88 @@ PURCHASED_DATE | When purchase occurred | Used for recency and tenure metric
 CUSTOMER_ID | Unique customer identifier | Used to group transactions for aggregation
 
 
-    
+### 1.4 Machine Learning and Recommender System Scores
 
+These metrics evaluate the performance of machine learning models:
+
+*   **Area Under the ROC Curve (AUC)**: Measures the model's ability to distinguish between positive and negative classes.
+    
+    *   Formula: Calculated using either: 
+        
+        *   T-digest approach: Uses percentiles to compute TPR/FPR and derive ROC AUC
+            
+        *   Weighted average approach: Calculates ROC AUC for smallest groups and aggregates as weighted average
+            
+*   **Average Precision Score**: Summarizes the precision-recall curve into a single metric.
+    
+    *   Formula: Calculated using similar approaches as ROC AUC
+        
+*   **Personalization**: Measures how tailored recommendations are to individual users.
+    
+    *   Formula: Based on cosine similarity between user recommendation sets. [See details.](https://github.com/statisticianinstilettos/recmetrics?tab=readme-ov-file#personalization)
+        
+    *   A high score indicates good personalization (users receive different recommendations)
+        
+    *   A low score indicates poor personalization (users receive similar recommendations)
+        
+*   **Novelty**: Measures how new or unexpected the recommended items are to users.
+    
+    *   Formula: Based on information theory principles. [See details.](https://github.com/statisticianinstilettos/recmetrics?tab=readme-ov-file#novelty)
+        
+    *   Calculated as the self-information of recommended items divided by the product of user count and recommendation list length
+        
+
+### 1.5 Descriptive Metrics
+
+These metrics provide statistical descriptions of the dataset:
+
+*   **Count**: Number of non-null elements in a column
+    
+*   **Sum**: Sum of values in a column
+    
+*   **Mean**: Average value in a column
+    
+*   **Median**: 50th percentile value using t-digest algorithm
+    
+*   **p75**: 75th percentile using t-digest algorithm
+    
+*   **p90**: 90th percentile using t-digest algorithm
+    
+*   **p95**: 95th percentile using t-digest algorithm
+    
+*   **Std**: Standard deviation (Delta Degrees of Freedom = 1)
+    
+*   **Var**: Variance (Delta Degrees of Freedom = 1)
+    
+*   **Skew**: Bowley's Skewness (Quartile Coefficient of Skewness) 
+    
+    *   Formula: $`Skew = \frac{(Q_3 + Q_1 - 2Q_2)}{(Q_3 - Q_1)}`$
+        
+    *   Where Q1, Q2, Q3 are the 25th, 50th, and 75th percentiles respectively
+        
+
+### 1.6 Experiment Metrics
+
+These metrics are used for A/B testing analysis:
+
+*   **z\_score**: Z-test (normal approximation) statistics
+    
+*   **z\_p\_val**: Z-test p-value
+    
+*   **g\_stat**: G-test statistics
+    
+*   **g\_p\_val**: G-test p-value
+    
+*   **chi2\_stat**: Chi-square test of homogeneity statistics
+    
+*   **chi2\_p\_val**: Chi-square test p-value
+    
+*   **odds\_ratio\_stat**: Sample estimate of contingency table 
+    
+    *   Formula: $`\frac{(table[0,0] * table[1,1])}{(table[0,1] * table[1,0])}`$
+        
+*   **odds\_ratio\_ci\_low/high**: Confidence interval of the odds ratio (95% confidence level)
+    
 2\. Score Calculation Methods
 -----------------------------
 
