@@ -14,6 +14,8 @@ The **CDH Value Dashboard** is a flexible, open-source application developed to 
 | **Business Experiment Analytics** | Supports A/B testing insights via z-score, chi-square, confidence intervals. |
 | **Operational Efficiency Monitoring** | Reports on model performance (AUC, Precision), data properties (variance, percentiles, volumes). |
 
+<img width="1080" alt="image" src="https://github.com/user-attachments/assets/7dfc3557-5fb8-4e91-968a-de664e918e9d" />
+
 ---
 
 ## 📌 Reporting Principles
