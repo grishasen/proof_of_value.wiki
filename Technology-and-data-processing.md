@@ -1,6 +1,4 @@
-# Technology Stack
-
-### Key components
+### Key technical stack components
 <img width="142" alt="image" src="https://github.com/user-attachments/assets/98db40e9-be69-4154-bb35-73a4114fbfbb" />
 <img width="110" alt="image" src="https://github.com/user-attachments/assets/869d00f9-f725-4c04-9ca2-0a5463b6a9ed" />
 <img width="110" alt="image" src="https://github.com/user-attachments/assets/9fc484dc-47a1-41c3-bcee-d7951b9b3907" />
