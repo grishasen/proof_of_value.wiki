@@ -93,7 +93,7 @@ This phase ensures that every metric calculation starts from a uniform and perfo
 
   * Declarative Reports for business and technical KPIs
   * **Supported report types**
-      * `line(bar), bar_polar, treemap, heatmap` for all metrics
+      * `line(bar), gauge, bar_polar, treemap, heatmap` for all metrics
       * `scatter, histogram` for specific metrics
   * Global filters across all reports and per-report filters using Streamlit
 
