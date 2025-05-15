@@ -31,7 +31,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 ### 3. `positive_model_response` and `negative_model_response`
 
-- **Purpose**: Defines which values in the dataset are considered positive or negative responses for model evaluation.
+- **Purpose**: Defines which values in the dataset are considered positive or negative responses for metric evaluation.
 - **Example**:
 
 ```toml
