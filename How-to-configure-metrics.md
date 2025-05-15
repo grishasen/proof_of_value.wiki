@@ -54,7 +54,7 @@ For each metric section (e.g., `[metrics.conversion]`, `[metrics.engagement]`), 
 
 ### 5. `use_t_digest` (Specific to `[metrics.model_ml_scores]` and `[metrics.descriptive]`)
 
-- **Purpose**: Determines whether to use t-digest for calculating ROC AUC and average precision score.
+- **Purpose**: Determines whether to use t-digest for calculating ROC AUC, average precision score and percentiles.
 - **Example**:
 
 ```toml
