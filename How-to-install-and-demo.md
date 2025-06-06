@@ -158,10 +158,10 @@ python3 --version
 
 1. Ensure virtual environment is active: `(venv)` prefix should be visible in the terminal.
 
-2. Install the package (see how to build: [using-poetry-to-build-and-install-wheel](https://github.com/grishasen/proof_of_value?tab=readme-ov-file#using-poetry-to-build-and-install-wheel)):
+2. Install the package:
 
 ```bash
-pip install ./cdhdashboard-0.0.1-py3-none-any.whl
+pip install cdhdashboard
 ```
 
 > Package installation takes so long, you can finish the coffee you made... and still have time to brew another one!
@@ -177,7 +177,7 @@ Alternatively, install from GitHub repository:
 cdhdashboard run -- --config ./config_demo.toml
 ```
 
-**or**
+**or (if installed from GitHub)**
 
 ```bash
 streamlit run vd_app.py -- --config=<config_file_path.toml>
