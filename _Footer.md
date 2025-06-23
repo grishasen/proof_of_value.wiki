@@ -1,6 +1,2 @@
+`Developed with ❤️ by EMEA MDA Team`
 
-***
-
-Developed with ❤️ by EMEA MDA Team
-
-***
