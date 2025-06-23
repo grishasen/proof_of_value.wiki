@@ -26,27 +26,27 @@ Segments are customized for various industries. Each domain groups RFM scores in
 
 🏦 Retail Banking
 
-"Wealth Champions"     : High RFM across all – loyal and high-value
-"Premier Clients"      : Moderately high value, loyal
-"Growth Investors"     : High frequency and monetary, moderate recency
-"At-Risk Clients"      : Low recency, at risk of churn
-"Dormant Accounts"     : All others not in above
+* "Wealth Champions"     : High RFM across all – loyal and high-value
+* "Premier Clients"      : Moderately high value, loyal
+* "Growth Investors"     : High frequency and monetary, moderate recency
+* "At-Risk Clients"      : Low recency, at risk of churn
+* "Dormant Accounts"     : All others not in above
 
 📞 Telco
 
-"Platinum Subscribers"   : High RFM – most engaged
-"Engaged Subscribers"    : Active but not top-tier
-"Potential Upsell Group" : Good potential to grow
-"Churn Risk"             : Low recency, medium value
-"Dormant Lines"          : Inactive users
+* "Platinum Subscribers"   : High RFM – most engaged
+* "Engaged Subscribers"    : Active but not top-tier
+* "Potential Upsell Group" : Good potential to grow
+* "Churn Risk"             : Low recency, medium value
+* "Dormant Lines"          : Inactive users
 
 🛒 E-commerce
 
-"Champions"             : Recently purchased, frequently, and high spenders
-"Repeat Buyers"         : Loyal and moderately valuable
-"High-Potential Buyers" : Good spending behavior but slightly lower loyalty
-"At-Risk Shoppers"      : Haven’t purchased in a while
-"Inactive Shoppers"     : No engagement
+* "Champions"             : Recently purchased, frequently, and high spenders
+* "Repeat Buyers"         : Loyal and moderately valuable
+* "High-Potential Buyers" : Good spending behavior but slightly lower loyalty
+* "At-Risk Shoppers"      : Haven’t purchased in a while
+* "Inactive Shoppers"     : No reccuring engagement
 
 For general use, a domain-agnostic segment mapping is also provided:
 
