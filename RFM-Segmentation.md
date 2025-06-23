@@ -6,7 +6,7 @@ Recency (R) – How recently a customer made a purchase.
 Frequency (F) – How often a customer makes a purchase.
 Monetary Value (M) – How much money a customer spends on average.
 
-RFM segmentation is a widely used marketing technique that helps businesses understand and categorize customers, enabling targeted marketing, improved retention strategies, and better Customer Lifetime Value (CLV) predictions. RFM segmentation is a robust and interpretable method for customer analytics. This implementation supports multi-domain configuration, automatic quartile calculation, and dynamic segment labeling.
+RFM segmentation is a widely used marketing technique that helps businesses understand and categorize customers, enabling targeted marketing, improved retention strategies, and better Customer Lifetime Value (CLV) predictions. RFM segmentation is a robust and interpretable method for customer analytics. This implementation supports multi-domain configuration, automatic quartile calculation, and dynamic segment labeling. Segmentation results (segment, score) may be used to tag customers in CDH CIC dataset and then utilized in engagement policies and scheduling segments.
 
 <img width="1232" alt="image" src="https://github.com/user-attachments/assets/0475bc1e-8b4c-4fb3-9c8f-10a1a57051e8" />
 
