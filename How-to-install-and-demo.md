@@ -126,11 +126,11 @@ python3 --version
 
 ## 3. Setting Up a Python Virtual Environment in VS Code
 
-### Creating a Project Folder
+### Creating a Project Folder (for demo data)
 
 1. Run git clone https://github.com/grishasen/proof_of_value.git
 2. Open **VS Code**.
-3. Go to **File > Open Folder** and select `proof_of_value `.
+3. Go to **File > Open Folder** and select `proof_of_value`.
 
 ### Install Python Extension:
 
@@ -142,7 +142,7 @@ python3 --version
 1. Open Integrated Terminal:
    **Terminal > New Terminal** (**Ctrl+Shift+\`**)
 
-2. Ensure you're in the `dashboard_env` directory.
+2. Ensure you're in the `proof_of_value` directory.
 
 3. Press **Ctrl+Shift+P** (or **Cmd+Shift+P** on macOS).
 
@@ -203,7 +203,7 @@ This setup is a prerequisite for the bootcamp hands-on session.
 * Use Demo config located at: `value_dashboard/config/config_demo.toml`
 * Unzip `.7z` file: `data/demo_collected_ih_metrics_data.json.7z`
 * Go to **Data Import Page**
-
   * Switch off toggle – *Import raw data*
   * Upload file `demo_collected_ih_metrics_data.json`
 * Go to **Dashboard Page**, start browsing reports.
+* Upload Product Holdings data and demo CLV analysis.
