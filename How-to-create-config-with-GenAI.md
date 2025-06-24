@@ -7,6 +7,9 @@ GenAI config page provides an interactive interface to:
 3. **Auto-generate** a tailored TOML configuration file via an LLM  
 4. **Download** the generated config for use in the Value Dashboard pipeline   
 
+<img width="800" alt="Screenshot 2025-06-24 at 08 18 22" src="https://github.com/user-attachments/assets/2f6d1008-2ced-4721-91fa-d1c8054d2cb6" />
+
+
 ---
 
 ### Outcomes
