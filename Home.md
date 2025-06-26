@@ -4,7 +4,7 @@ The **CDH Value Dashboard** is a flexible, open-source application developed to 
 
 ---
 
-## 🧩 Key Capabilities
+## 🎯 Key Capabilities
 
 | Capability | Description |
 |------------|-------------|
