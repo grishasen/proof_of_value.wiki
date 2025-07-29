@@ -42,6 +42,8 @@ Conversion metrics measure the effectiveness of converting user interactions int
 *   **Revenue**: Aggregated revenue data from conversion events.
     
     *   Formula: $`\sum (Revenue)`$ from conversion events
+
+<img alt="image" src="https://github.com/user-attachments/assets/48a0bed9-6965-4995-acd1-3eb6b31a20e5" />
         
 ### 1.3 Customer Lifetime Value (CLV) Metrics
 
