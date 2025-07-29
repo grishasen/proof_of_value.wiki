@@ -34,6 +34,9 @@ For each report, pay attention to:
 * **Facets?** (`facet_row/facet_column`—if present—show mini-charts by each split)
 * **References?** (Benchmarks in some gauges, for comparison)
 
+<img alt="image" src="https://github.com/user-attachments/assets/8b684c8d-2ba9-42f7-aea0-9a074036431c" />
+
+
 ---
 
 ### **What Report Parameters Do**
