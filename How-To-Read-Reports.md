@@ -67,11 +67,15 @@ Below are the key parameters found in most templates:
   * *Use*: Spot trends—Which groups perform best over time?
   * *Color*: Indicates the CTR value for each (Month, Group) pair.
 
+<img width="1439" height="600" alt="newplot" src="https://github.com/user-attachments/assets/c5b17e1d-3f5b-42ad-be6f-bb6142d4b3bd" />
+
 * **`gauge_channel_placement_ctr`** Click-through rate (Channel/Placement)
 
   * *Shows*: CTR for each (Channel, Placement) as a gauge.
   * *Use*: Quick check vs. benchmarks.
   * *Reference*: Shows if current CTR is above/below typical levels.
+
+<img width="1439" height="600" alt="newplot-2" src="https://github.com/user-attachments/assets/1d3bf008-b297-45c4-bddd-eeeca63a4371" />
 
 * **`treemap_channel_placement_taxonomy_ctr`** Click-through rate treemap
 
@@ -79,25 +83,40 @@ Below are the key parameters found in most templates:
   * *Use*: See the biggest contributors/drivers at a glance.
   * *Color*: Higher CTR = more prominent color.
 
+<img width="1439" height="640" alt="newplot-3" src="https://github.com/user-attachments/assets/3cff102d-dc52-4f6b-a27e-bd3ed638d3b7" />
+
 * **`daily_model_roc_auc_place`** Daily model ROC AUC By Placement
 
   * *Shows*: Model ROC AUC (quality of predictions) by day, broken down by channel/placement/source.
   * *Use*: Track model performance and stability over time.
+
+<img width="1439" height="640" alt="newplot-4" src="https://github.com/user-attachments/assets/bb0a3171-8adb-42f7-a6f9-89e55bbbf493" />
+
+<img width="1439" height="800" alt="newplot-5" src="https://github.com/user-attachments/assets/3999f8d2-f01d-4d67-8f71-d1dfc03f301b" />
+
+<img width="1439" height="800" alt="newplot-6" src="https://github.com/user-attachments/assets/cfb34284-bdef-487e-80a9-54ba594c498e" />
+
 
 * **`experiment_z_score`** Experiment Significance Z Test
 
   * *Shows*: Z-score (significance) for experiments.
   * *Use*: Quickly see if an experimental change is statistically significant.
 
+<img width="1439" height="600" alt="newplot-7" src="https://github.com/user-attachments/assets/9b36e031-3e99-4d85-a019-88b30baaee77" />
+
 * **`clv_frequency_hist`** Recency-Frequency-Money (RFM) analysis
 
   * *Shows*: Histogram of customer frequency by control group.
   * *Use*: Analyze distribution of engagement or value segments.
 
+<img width="1439" height="640" alt="newplot-8" src="https://github.com/user-attachments/assets/edb5a6db-076d-47b7-a93e-ac9aa91913c9" />
+
 * **`describe_dataset_propensity`** Univariate analysis of various IH properties
 
   * *Shows*: Visualizes how the propensity scores (i.e., the model’s estimate of likelihood to act/convert) and other if properties changes over time or across business segments (by Day, Channel, Placement, Issue, Group, etc.).
   * *Use*:  Spotting trends, seasonal patterns, or outliers in model scores across business slices.
+
+<img width="1257" height="749" alt="image" src="https://github.com/user-attachments/assets/dc33b190-48c2-476f-9366-2f97f0539616" />
 
 * **`reports.describe_dataset_boxplot`**  Quartiles of IH data
 
@@ -106,12 +125,16 @@ Below are the key parameters found in most templates:
     * Detecting skewed, bimodal, or unexpected distributions in scores.
     * Comparing variation and outliers across groups or time.
 
+<img width="1252" height="723" alt="image" src="https://github.com/user-attachments/assets/e331bfec-27d8-474c-b5da-a726f39c2c50" />
+
 * **`reports.describe_outcome_funnel`** Action Outcome Funnel
 
   * *Shows*: Step-by-step drop-off from Impressions → Clicked → Conversion for each Channel/PlacementType.
   * *Use*: 
     * Quickly identifying at which stage most users drop off.
     * Comparing funnel performance across channels or placements.
+
+<img width="1439" height="640" alt="newplot-9" src="https://github.com/user-attachments/assets/2853077d-2f19-4d99-a9fc-524640fa0eb9" />
 
 ---
 
