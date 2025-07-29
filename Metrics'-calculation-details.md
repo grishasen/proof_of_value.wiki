@@ -142,7 +142,7 @@ These metrics evaluate the performance of machine learning models:
             
 *   **Average Precision Score**: Summarizes the precision-recall curve into a single metric.
     
-    *   Formula: AP summarizes a precision-recall curve as the weighted mean of precisions achieved at each threshold, with the increase in recall from the previous threshold used as the weight: $`\text{AP} = \sum_n (R_n - R_{n-1}) P_n`$
+    *   [Formula](https://en.wikipedia.org/w/index.php?title=Information_retrieval&oldid=793358396#Average_precision): AP summarizes a precision-recall curve as the weighted mean of precisions achieved at each threshold, with the increase in recall from the previous threshold used as the weight: $`\text{AP} = \sum_n (R_n - R_{n-1}) P_n`$
 where $`P_n`$ and $`R_n`$ are the precision and recall at the nth threshold.
 
 *   **Personalization**: Measures how tailored recommendations are to individual users.
