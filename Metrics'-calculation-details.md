@@ -14,11 +14,20 @@ Engagement metrics measure user interaction with actions, products or services:
     *   Formula:  $`CTR = \frac{Positives}{(Positives + Negatives)}`$
         
     *   Where "_Positives_" typically are interactions with outcome "Clicked" and "_Negatives_" usually are interactions with outcomes "Impression" or "Pending" (without positive response). Those types are configurable and may be different from customer to customer.
-        
+
+<img alt="image" src="https://github.com/user-attachments/assets/76013e3b-1a7a-4ae7-b6f6-6a3a42c0684d" />
+      
 *   **Lift**: Measures the increase in a desired outcome in the NBA group compared to a random model control group.
     
     *   Formula: `% CTR difference` between different control groups
+
+<img alt="image" src="https://github.com/user-attachments/assets/354a58f9-f84a-4cb5-b4ed-6b6d9b834679" />
+
+*   **Lift Z-score**: Measures z-test statistics in the NBA group compared to a random model control group.
+    
+    *   Formula: [Two-proportion Z-test](https://en.wikipedia.org/wiki/Two-proportion_Z-test)
         
+<img width="1232" height="499" alt="image" src="https://github.com/user-attachments/assets/d9fe05f6-c462-4dbf-9da8-02d7155f8875" />
 
 ### 1.2 Conversion Metrics
 
@@ -47,6 +56,8 @@ These metrics analyze customer value over time:
 *   **Tenure**: Duration between a customer's first purchase and the end of the study period
     
 *   **Lifetime Value Segment**: Calculated customer lifetime segment name
+
+<img alt="image" src="https://github.com/user-attachments/assets/a592b0b4-2004-4e68-af18-5ddd5683e7f2" />
 
 #### 🔄 Overview of the Process
 
@@ -194,6 +205,8 @@ These metrics are used for A/B testing analysis:
     *   Formula: $`\frac{(table[0,0] * table[1,1])}{(table[0,1] * table[1,0])}`$
         
 *   **odds\_ratio\_ci\_low/high**: Confidence interval of the odds ratio (95% confidence level)
+
+<img alt="image" src="https://github.com/user-attachments/assets/fbac2fba-dece-488f-a3a6-85921968a23f" />
     
 2\. Score Calculation Methods
 -----------------------------
