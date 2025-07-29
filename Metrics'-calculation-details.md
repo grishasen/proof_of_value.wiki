@@ -27,7 +27,7 @@ Engagement metrics measure user interaction with actions, products or services:
     
     *   Formula: [Two-proportion Z-test](https://en.wikipedia.org/wiki/Two-proportion_Z-test)
         
-<img width="1232" height="499" alt="image" src="https://github.com/user-attachments/assets/d9fe05f6-c462-4dbf-9da8-02d7155f8875" />
+<img alt="image" src="https://github.com/user-attachments/assets/d9fe05f6-c462-4dbf-9da8-02d7155f8875" />
 
 ### 1.2 Conversion Metrics
 
