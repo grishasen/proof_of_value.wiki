@@ -135,6 +135,8 @@ These metrics evaluate the performance of machine learning models:
         *   T-digest approach: Uses percentiles to compute TPR/FPR and derive ROC AUC
             
         *   Weighted average approach: Calculates ROC AUC for smallest groups and aggregates as weighted average
+
+<img alt="image" src="https://github.com/user-attachments/assets/698aa192-a7df-42c0-8c54-119d6178476b" />
             
 *   **Average Precision Score**: Summarizes the precision-recall curve into a single metric.
     
