@@ -183,6 +183,7 @@ These metrics provide statistical descriptions of the dataset:
         
     *   Where Q1, Q2, Q3 are the 25th, 50th, and 75th percentiles respectively
         
+<img alt="image" src="https://github.com/user-attachments/assets/5bae2db4-9a39-43ac-befe-7f2256be1602" />
 
 ### 1.6 Experiment Metrics
 
