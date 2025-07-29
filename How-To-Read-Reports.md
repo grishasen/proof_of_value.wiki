@@ -67,7 +67,7 @@ Below are the key parameters found in most templates:
   * *Use*: Spot trends—Which groups perform best over time?
   * *Color*: Indicates the CTR value for each (Month, Group) pair.
 
-<img width="1439" height="600" alt="newplot" src="https://github.com/user-attachments/assets/c5b17e1d-3f5b-42ad-be6f-bb6142d4b3bd" />
+<img width="1230" height="457" alt="image" src="https://github.com/user-attachments/assets/15f6d53f-c9d1-4cae-8a7c-4d273313a56e" />
 
 * **`gauge_channel_placement_ctr`** Click-through rate (Channel/Placement)
 
