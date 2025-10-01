@@ -1,4 +1,4 @@
-# Metrics Calculation
+# Metrics and KPIs
 
 1\. Supported Metrics and Scores
 --------------------------------
