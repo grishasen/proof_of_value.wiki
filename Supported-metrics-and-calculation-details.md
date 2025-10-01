@@ -162,6 +162,8 @@ where $`P_n`$ and $`R_n`$ are the precision and recall at the nth threshold.
 
 ### 1.5 Descriptive Metrics
 
+Used to review distribution characteristics of the following data properties: 'Outcome', 'Propensity', 'FinalPropensity', 'Priority', 'ResponseTime' or any other IH fields. 
+
 These metrics provide statistical descriptions of the dataset:
 
 *   **Count**: Number of non-null elements in a column
