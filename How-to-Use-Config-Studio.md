@@ -10,7 +10,7 @@ Config Studio is intended to replace the older one-shot config generator workflo
 
 Open the application and navigate to the `Config Studio` page.
 
-<img width="1455" height="709" alt="image" src="https://github.com/user-attachments/assets/b91f76a6-51cb-4870-b335-791b90679bff" />
+<img alt="image" src="https://github.com/user-attachments/assets/b91f76a6-51cb-4870-b335-791b90679bff" />
 
 
 ## Recommended Workflow
