@@ -11,7 +11,7 @@ RFM segmentation is a widely used marketing technique that helps businesses unde
 <img width="1232" alt="image" src="https://github.com/user-attachments/assets/0475bc1e-8b4c-4fb3-9c8f-10a1a57051e8" />
 
 
-## How RFM Segmentation Works in This Codebase
+## How RFM Works in the Application
 
 ### 1. Generate RFM Scores
 
