@@ -1,4 +1,4 @@
-# RFM Segmentation Overview
+# Customer Lifetime Value Analysis using R-F-M Dimensions Overview
 
 **RFM** stands for **Recency, Frequency, and Monetary value** — three core dimensions used to segment customers based on their purchase behavior:
 
