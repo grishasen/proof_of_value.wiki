@@ -11,7 +11,8 @@ visualizations, supporting decision-making through clear data visualization.
 
 - **Data Import**: Upload and load data files (ZIP or Parquet) for analysis.
 - **Interactive Dashboard**: Visualize data and apply filters to explore and analyze the data interactively.
-- **Configuration**: Customize the application settings through a TOML file.
+- **Configuration Editor**: Review, validate, edit, apply, and download TOML configuration from the app.
+- **AI Configuration Studio**: Generate a config draft from an Interaction History sample, review AI changes, validate reports, and repair AI-owned sections before export.
 
 ## How To Use
 
@@ -28,15 +29,25 @@ visualizations, supporting decision-making through clear data visualization.
     - View the visualized data and apply various filters to interactively explore and analyze the data.
     - Use "Chat with data" with own OpenAI key.
 
+3. **Configuration Editor**:
+    - Navigate to the "Configuration Editor" page to edit the active TOML config.
+    - Use Config Health, Review Progress, and report validation summaries before applying or downloading changes.
+
+4. **AI Configuration Studio**:
+    - Install optional AI dependencies with `uv sync --extra ai`.
+    - Upload an Interaction History sample, define preprocessing, approve fields, review the AI draft diff, refresh reports, and repair AI-owned validation errors before export.
+
 ## File Structure
 
 - **vd_app.py**: The main entry point of the application.
 - **value_dashboard/pages/home.py**: Application description.
 - **value_dashboard/pages/data_import.py**: Handles data import functionality.
-- **value_dashboard/pages/dashboard.py**: Contains the dashboard for IH data visualization and interaction.
+- **value_dashboard/pages/ih_analysis.py**: Contains the dashboard for IH data visualization and interaction.
 - **value_dashboard/pages/clv_analysis.py**: Contains the dashboard for Product Holdings data and CLV-related metrics.
-- **value_dashboard/pages/chat_with_data.py**: Chat with your data (enagagement, conversion, experiment).
-- **value_dashboard/pages/toml_editor.py**: Configuration page for customizing application settings.
+- **value_dashboard/pages/chat_with_data.py**: Chat with your data (engagement, conversion, experiment).
+- **value_dashboard/pages/configuration_editor.py**: Visual configuration editor for the active TOML config.
+- **value_dashboard/pages/ai_configuration_studio.py**: AI-assisted config generator with field approval, privacy controls, draft diff review, validation, report refresh, and repair workflow.
+- **value_dashboard/config_generator/**: Shared config editor, preprocessing, validation, diff, and AI generator helpers.
 - **value_dashboard/metrics/**: Calculation of various metrics supported by the application.
 - **value_dashboard/pipeline/**: Data loading and processing steps.
 - **value_dashboard/reports/**: Plots and data visualization functions.
@@ -177,6 +188,19 @@ The application configuration is managed through a TOML file, which includes the
 2. **IH (Data Extraction)**: Configuration for data extraction processes.
 3. **Metrics (Provided Functionality)**: Definitions of various metrics that the dashboard supports.
 4. **Reports (Configurable Reports)**: Definitions of reports that can be generated based on the metrics.
+
+---
+
+### Config Authoring and Validation
+
+The app includes two authoring experiences for TOML configuration:
+
+- **Configuration Editor** works without optional AI dependencies. It edits the current config, shows Config Health, Review Progress, and report-level validation summaries, and blocks Apply/Download when validation errors remain.
+- **AI Configuration Studio** is optional and requires the `ai` extra. It builds preprocessing from an uploaded sample, lets users choose approved fields and sample-value sharing, and shows an AI Privacy Summary before generation.
+
+AI-generated config is never applied directly. The Studio holds generated sections as a pending draft, shows a reviewable diff for metrics, reports, and variants, and lets users keep or reject generated metrics and reports. Report refresh and AI Repair follow the same review-first pattern: the AI proposal is parsed, validated, shown as a diff, and only applied after explicit approval.
+
+Validation checks include required Interaction History fields, runtime field availability, metric field references, metric and report `group_by` compatibility, visual report-builder rules, and report references to metrics and scores. Final export stays disabled while blocking validation errors remain.
 
 ---
 
@@ -362,4 +386,3 @@ Contributions are welcome! Please fork the repository and submit pull requests f
 ## License
 
 This project is licensed under the MIT License.
-
