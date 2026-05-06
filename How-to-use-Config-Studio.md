@@ -18,14 +18,18 @@ Open the application and navigate to the `Config Studio` page.
 Use the steps in order:
 
 1. `Sample`
-2. `Time Fields`
-3. `Preprocess`
-4. `Approve Fields`
-5. `AI Draft`
-6. `Metrics`
-7. `Reports`
-8. `Chat with Data`
-9. `Save & Export`
+2. `Required Fields`
+3. `Defaults`
+4. `Filters`
+5. `Calculations`
+6. `Approve Fields`
+7. `AI Draft Review`
+8. `Metrics`
+9. `AI Report Refresh`
+10. `Report Review`
+11. `Chat with Data`
+12. `App Settings`
+13. `Save & Export`
 
 The tool is designed so that each later step depends on the decisions made earlier.
 
@@ -50,7 +54,7 @@ The sidebar also contains optional AI settings:
 - reasoning effort
 - verbosity
 
-These are only required when you reach the `AI Draft` step.
+These are only required when you reach `AI Draft Review`, `AI Report Refresh`, or `AI Repair`.
 
 ## Step-by-Step Guide
 
@@ -73,7 +77,7 @@ This step shows:
 
 Use a sample that is structurally representative of the production files you want to analyze.
 
-## 2. Time Fields
+## 2. Required Fields
 
 Choose the source columns used as:
 
@@ -90,20 +94,36 @@ These are then used to derive:
 
 Those derived fields appear in later steps and can be used in metrics, reports, and AI suggestions.
 
-## 3. Preprocess
+Required Interaction History fields are locked into the approved catalog because later preprocessing, metrics, and reports depend on them.
 
-This is the most important step. It defines what the working IH dataset will look like before metrics and reports are generated.
+## 3. Defaults
 
-### Default Values
+Defaults define what happens when required or useful columns are missing or null.
 
-Use this table to:
+Use this step to:
 
 - fill null values in existing columns
 - create missing columns with literal defaults
 
 Defaults are applied before filters.
 
-### Calculated Fields
+## 4. Filters
+
+Define a dataset-level Interaction History filter using either:
+
+- simple rule rows
+- raw Polars expression
+
+The filter is written into:
+
+```toml
+[ih.extensions]
+filter = """..."""
+```
+
+Config Studio applies filters before calculated fields. If preprocessing produces zero rows, later steps are blocked and the studio asks you to return to the filter, defaults, runtime, or calculated-field settings.
+
+## 5. Calculations
 
 Use this table to define new columns from Polars expressions.
 
@@ -122,9 +142,11 @@ Calculated fields are written into:
 columns = """[...]"""
 ```
 
+Subject ID handling can also add a `SubjectID` calculated field when a non-standard source column is selected.
+
 ### IH Runtime Settings
 
-These values are also authored in this step because they affect how the runtime reads Interaction History files:
+Runtime settings are surfaced in the early preprocessing steps because they affect how the runtime reads Interaction History files:
 
 - `file_type`
 - `file_pattern`
@@ -148,20 +170,6 @@ These values are also authored in this step because they affect how the runtime 
 - `background`
   Run collection in the background and return a handle that can later fetch or cancel the result. Polars marks background mode as unstable.
 
-### IH Filter
-
-Define a dataset-level filter using either:
-
-- simple rule rows
-- raw Polars expression
-
-The filter is written into:
-
-```toml
-[ih.extensions]
-filter = """..."""
-```
-
 ### Runtime Order
 
 Config Studio follows the same broad preprocessing order as the runtime pipeline:
@@ -175,7 +183,7 @@ Config Studio follows the same broad preprocessing order as the runtime pipeline
 
 If preprocessing produces zero rows, Config Studio blocks later steps and asks you to return here and relax the filter or adjust preprocessing rules.
 
-## 4. Approve Fields
+## 6. Approve Fields
 
 This step defines the field catalog that AI is allowed to use.
 
@@ -194,9 +202,23 @@ Only approved fields are used later for:
 - metric field references
 - AI-generated reports and mappings
 
+The field catalog includes automatic tags such as required fields, time fields, likely IDs, business dimensions, numeric measures, high-cardinality fields, and fields needing review. Use those tags to decide which columns should be available to AI.
+
+### AI Privacy Summary
+
+Before generation, the studio shows what will be sent to AI:
+
+- approved field names
+- fields hidden from AI
+- sample values shared with AI
+- sample values masked from AI
+- approximate prompt size
+
+Uncheck `Share Sample Values` for fields where the column name is enough and examples should not be included in the prompt.
+
 Use this step to intentionally narrow the configuration surface before AI suggestions are generated.
 
-## 5. AI Draft
+## 7. AI Draft Review
 
 At this step the tool combines:
 
@@ -214,11 +236,21 @@ The page also shows:
 
 - `IH Config Preview`
 - `Approved Schema Preview`
+- `AI Privacy Summary`
 - the full AI prompt in a popover
 
-If AI generation succeeds, the result becomes a mutable draft configuration used in the following review steps.
+If AI generation succeeds, the result becomes a pending draft. It is not immediately applied.
 
-## 6. Metrics
+Review the draft changes before accepting:
+
+- added, changed, removed, and unchanged metric sections
+- added, changed, removed, and unchanged report sections
+- variant changes
+- fields and scores referenced by the generated output
+
+You can keep or reject generated metrics and reports. Reports tied to rejected metrics are excluded automatically. Only after `Accept Selected Draft` does the draft become editable in later steps.
+
+## 8. Metrics
 
 This step is a review and correction step for AI-generated metrics.
 
@@ -241,7 +273,22 @@ Only approved fields can be used for:
 
 Metric filter expressions are allowed as raw Polars expressions, but Config Studio checks `pl.col("...")` references and blocks unapproved fields.
 
-## 7. Reports
+After metric edits, continue to `AI Report Refresh` so reports can be regenerated from the updated metric grouping fields.
+
+## 9. AI Report Refresh
+
+This step rebuilds only `[reports]` from the current draft metrics and approved schema.
+
+Use it after metric edits to:
+
+- remove reports that no longer match the metric definitions
+- add reports for newly available grouping fields
+- keep report keys stable where possible
+- rebuild report mappings without changing preprocessing, metrics, variants, UX, or chat settings
+
+The current metrics and current reports are shown side by side, and the report refresh prompt is available in a popover.
+
+## 10. Report Review
 
 This step reuses the visual report builder.
 
@@ -254,7 +301,42 @@ Use it to:
 
 The builder remains backward compatible with the current TOML report structure.
 
-## 8. Chat with Data
+The page also shows a report validation summary with:
+
+- total report count
+- ready reports
+- reports with warnings
+- reports with errors
+- a per-report table with metric, type, status, and issue summary
+
+## AI Repair
+
+When validation finds blocking errors in AI-owned sections, the studio can generate a targeted AI repair.
+
+AI Repair can update:
+
+- `[metrics]`
+- `[reports]`
+- `[variants]`
+
+It cannot update:
+
+- `[ih]`
+- `[holdings]`
+- `[ux]`
+- `[copyright]`
+- `[chat_with_data]`
+
+Repair proposals follow the same review-first process as the initial draft:
+
+1. The repair prompt includes the current draft and validation errors.
+2. The AI response must include replacement `[metrics]` and `[reports]` sections.
+3. The proposed repair is stored as pending.
+4. The studio shows metric, report, and variant changes.
+5. The repair is validated before it can be accepted.
+6. Stale repairs are blocked if the draft changed after repair generation.
+
+## 11. Chat with Data
 
 Use this step to review and adjust:
 
@@ -264,22 +346,49 @@ Use this step to review and adjust:
 
 This is the final place to align the assistant prompt and metric descriptions with the generated metrics and reports.
 
-## 9. Save & Export
+## 12. App Settings
+
+Use this step to review app-level settings that are not part of metric or report generation:
+
+- UX settings
+- branding
+- variant metadata
+
+Chat enablement stays in `Chat with Data`; this step handles the remaining application settings.
+
+## 13. Save & Export
 
 This step shows the final combined TOML and enables:
 
 - download of the generated config
 - activation of the draft config in the current app session
 
-Config Studio does not expose apply/download earlier in the flow. The goal is to make sure preprocessing, metrics, reports, and chat settings have all been reviewed first.
+Config Studio does not expose apply/download earlier in the flow. The goal is to make sure preprocessing, metrics, reports, chat settings, and app settings have all been reviewed first.
+
+Apply and download are disabled while blocking validation errors remain.
+
+## Config Health and Review Progress
+
+Config Studio shows two shared review aids near the top of the page:
+
+- **Config Health** summarizes current validation errors, warnings, and info messages.
+- **Review Progress** shows badges for preprocessing, field approval, AI draft, metrics, reports, AI repair, and final export.
+
+Badge meanings:
+
+- `Ready`: no issues found for that area
+- `Needs Review`: warnings or pending AI review remain
+- `Blocked`: blocking validation errors remain
+- `Pending`: the area is not available yet
 
 ## Practical Tips
 
 - Start with a sample that has realistic values, not only schema-complete records.
 - Keep preprocessing simple first, then add calculated fields incrementally.
 - Use `Approve Fields` aggressively to remove noisy technical columns before AI generation.
-- Review `Metrics` before `Reports`; most report issues come from weak metric definitions, not from the report builder itself.
-- If AI produces too many reports, delete them in `Reports` and keep only the ones that match the intended business, technical, or operational use cases.
+- Review `Metrics` before `AI Report Refresh`; most report issues come from weak metric definitions, not from the report builder itself.
+- If AI produces too many reports, reject them during `AI Draft Review` or delete them in `Report Review`.
+- Use `AI Repair` for blocking metric/report validation errors, but still inspect the repair diff before accepting it.
 
 ## Limitations
 
@@ -292,7 +401,7 @@ Config Studio does not expose apply/download earlier in the flow. The goal is to
 
 ### Preprocessing returns zero rows
 
-Go back to `3. Preprocess` and check:
+Go back to `3. Defaults`, `4. Filters`, or `5. Calculations` and check:
 
 - overly strict IH filter
 - incorrect default values
@@ -306,13 +415,23 @@ This is expected. Required IH fields are locked because later metrics and report
 
 Check the `pl.col("...")` references in the filter expression. Every referenced field must be part of the approved field catalog.
 
-### AI Draft is not available
+### AI Draft Review is not available
 
 Make sure:
 
 - preprocessing does not fail
 - preprocessing does not return zero rows
 - an API key is configured in the sidebar
+
+### AI Repair cannot be accepted
+
+Check whether:
+
+- the proposed repair still has metric or report validation errors
+- the draft changed after the repair was generated
+- the error belongs to a non-AI-owned section such as `[ih]`, `[ux]`, or `[chat_with_data]`
+
+Discard stale repairs and generate a fresh repair after manual edits.
 
 ## Result
 
